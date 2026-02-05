@@ -1,0 +1,2 @@
+class OpenWeatherResponse < ApplicationRecord
+end
