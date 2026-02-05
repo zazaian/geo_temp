@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_05_233507) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_05_235538) do
   create_table "geoapify_responses", force: :cascade do |t|
     t.string "address_line1"
     t.string "address_line2"
@@ -35,5 +35,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_05_233507) do
     t.string "suburb"
     t.string "timezone_name"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "open_weather_responses", force: :cascade do |t|
+    t.string "country"
+    t.datetime "created_at", null: false
+    t.float "feels_like"
+    t.integer "ground_level"
+    t.integer "humidity"
+    t.float "latitude"
+    t.float "longitude"
+    t.integer "pressure"
+    t.integer "sea_level"
+    t.integer "sunrise"
+    t.integer "sunset"
+    t.float "temp_max"
+    t.float "temp_min"
+    t.float "temperature"
+    t.integer "timezone"
+    t.datetime "updated_at", null: false
+    t.integer "visibility"
+    t.string "weather_description"
+    t.string "weather_main"
+    t.integer "wind_degrees"
+    t.float "wind_gust"
+    t.float "wind_speed"
   end
 end
