@@ -1,10 +1,16 @@
 class OpenWeatherResponse
+  attr_reader :payload
+
   def initialize(payload)
     @payload = payload
   end
 
   def forecasts
-    @forecasts ||= payload["list"]
+    @forecasts ||= payload["list"].map do |reading|
+      forecast = OpenWeatherReading.new(reading)
+      forecast.parse
+      forecast
+    end
   end
 end
 
