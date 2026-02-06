@@ -16,6 +16,12 @@ class Forecaster
     self.class.get("/data/2.5/forecast", @options)
   end
 
+  # class-level method for converting kelvin to fahrenheit
+  def self.k_to_f(temp_k)
+    adjusted = temp_k - 273.15
+    adjusted * 9/5 + 32
+  end
+
   # Example OpenWeather response 5 days, every 3 hrs.
   #
   # {"cod" => "200",

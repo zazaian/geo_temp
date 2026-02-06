@@ -1,4 +1,4 @@
-class GeoapifyResponse
+class GeoapifyResponse < ApplicationRecord
   def initialize(payload)
     @payload = payload
   end

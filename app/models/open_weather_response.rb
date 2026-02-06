@@ -1,4 +1,4 @@
-class OpenWeatherResponse
+class OpenWeatherResponse < ApplicationRecord
   attr_reader :payload
 
   def initialize(payload)
