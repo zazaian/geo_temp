@@ -1,10 +1,21 @@
-<div data-controller="forecasts">
-  <input data-forecasts-target="zip" type="text">
+<!--
+  <div data-controller="forecasts">
+    <input data-forecasts-target="zip" type="text">
 
-  <button data-action="click->forecasts#fetch">
-    Get Forecast
-  </button>
+    <button data-action="click->forecasts#fetch">
+      Get Forecast
+    </button>
 
-  <span data-forecasts-target="output">
-  </span>
-</div>
+    <span data-forecasts-target="output">
+    </span>
+  </div>
+-->
+
+<%= form_with url: fetch_forecast_path, method: :get, data: { turbo_frame: "results" } do |f| %>
+  <%= f.text_field :zip_code %>
+  <%= f.submit "Get Forecast" %>
+<% end %>
+
+<%= turbo_frame_tag "results" do %>
+  <%= render "search_results", results: @results %>
+<% end %>

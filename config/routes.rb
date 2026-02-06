@@ -11,4 +11,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "forecasts#new"
+
+  get "/forecasts/fetch", controller: "forecasts", action: "fetch", as: "fetch_forecast"
 end
