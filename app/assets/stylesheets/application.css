@@ -68,3 +68,7 @@ body {
   background: linear-gradient(to right, #ff6200, #ff0000);
   border: #ba0909 1px solid;
 }
+
+#temp-results {
+  font-size: 1.2em;
+}

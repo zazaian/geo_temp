@@ -1,1 +1,6 @@
-<%= @results if @results %>
+<% if @forecaster %>
+  <br />
+  <div id="temp-results">
+    The temperature is currently <%= @forecaster.temp.round(1) if @forecaster %>&deg; F in <%= @forecaster.location if @forecaster %>
+  </div>
+<% end %>

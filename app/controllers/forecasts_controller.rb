@@ -9,11 +9,11 @@ class ForecastsController < ApplicationController
     geocoder.geocode
 
     # Build a forecaster with the correct coordinates
-    forecaster = Forecaster.new \
+    @forecaster = Forecaster.new \
       latitude: geocoder.latitude,
       longitude: geocoder.longitude
 
     # Request the forecast for the given coordinates
-    @results = forecaster.forecast
+    @forecaster.forecast
   end
 end
