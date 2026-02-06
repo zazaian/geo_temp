@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_05_235538) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_06_001731) do
   create_table "geoapify_responses", force: :cascade do |t|
     t.string "address_line1"
     t.string "address_line2"

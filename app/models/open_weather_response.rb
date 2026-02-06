@@ -1,2 +1,0 @@
-class OpenWeatherResponse < ApplicationRecord
-end
