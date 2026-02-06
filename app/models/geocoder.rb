@@ -2,6 +2,8 @@ class Geocoder
   include HTTParty
   base_uri 'api.geoapify.com'
 
+  attr_reader :response
+
   # Constantize the API key for geoapify access
   API_KEY = Rails.application.credentials.geoapify_api_key
 
@@ -17,11 +19,11 @@ class Geocoder
 
   def geocode
     # fetch the response from the API
-    response = self.class.get("/v1/geocode/search", @options)
+    @response = self.class.get("/v1/geocode/search", @options)
 
     # if the response was successful, get the coordinate properties
-    if response["type"] == "FeatureCollection"
-      @properties = response["features"].first["properties"]
+    if @response["type"] == "FeatureCollection"
+      @properties = @response["features"].first["properties"]
     end
   end
 

@@ -2,6 +2,8 @@ class Forecaster
   include HTTParty
   base_uri 'api.openweathermap.org'
 
+  attr_reader :response
+
   # Constantize the API key for OpenWeather access
   API_KEY = Rails.application.credentials.open_weather_api_key
 
@@ -13,7 +15,11 @@ class Forecaster
   end
 
   def forecast
-    self.class.get("/data/2.5/forecast", @options)
+    @response = self.class.get("/data/2.5/forecast", @options)
+
+    if @response["cod"] == "200"
+      Forecaster.k_to_f(@response["list"].first["main"]["temp"])
+    end
   end
 
   # class-level method for converting kelvin to fahrenheit

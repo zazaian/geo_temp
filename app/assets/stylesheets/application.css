@@ -8,3 +8,63 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+body {
+  background: #e6c3e4;
+}
+
+#content {
+  margin: 20px auto;
+  text-align: center;
+}
+
+#branding {
+  font-family: "Stack Sans Notch", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: bold;
+  font-style: normal;
+  font-size: 6em;
+  color: #1a0b19;
+}
+
+#branding .e1 {
+  background: linear-gradient(to right, #ff6200, #ff0000);
+  color: transparent;
+  background-clip: text;
+
+}
+
+#branding .e2 {
+  background: linear-gradient(to right, #0091ff, #001eff);
+  color: transparent;
+  background-clip: text;
+}
+
+#render-main {
+  width: 50%;
+  margin: 0 auto;
+}
+
+#render-main input[type=text] {
+  width: 100%;
+  padding: 0.6em 1.2em;
+  border-radius: 0.2em;
+  border: 1px solid #1a0b19;
+}
+
+#render-main input[type=submit] {
+  padding: 0.6em 1.2em;
+  font-weight: bold;
+  background: linear-gradient(to right, #0091ff, #001eff);
+  color: #fff;
+  border: #0f1980 1px solid;
+  border-radius: 0.3em;
+  margin-top: 0.5em;
+  cursor: pointer;
+  transition: border 1s 500ms;
+}
+
+#render-main input[type=submit]:hover {
+  background: linear-gradient(to right, #ff6200, #ff0000);
+  border: #ba0909 1px solid;
+}
