@@ -3,6 +3,11 @@ class ForecastsController < ApplicationController
   end
 
   def fetch
-    return "stuff"
+    # Build a geocoder and pass in the address
+    geocoder = Geocoder.new(address: params[:zip])
+    geocoder.geocode
+
+
+    @results = "stuff"
   end
 end

@@ -16,6 +16,24 @@ class Geocoder
   end
 
   def geocode
-    self.class.get("/v1/geocode/search", @options)
+    # fetch the response from the API
+    response = self.class.get("/v1/geocode/search", @options)
+
+    # if the response was successful, get the coordinate properties
+    if response["type"] == "FeatureCollection"
+      @properties = response["features"].first["properties"]
+    end
+  end
+
+  def latitude
+    @properties["lat"]
+  end
+
+  def longitude
+    @properties["lon"]
+  end
+
+  def coords
+    [longitude, latitude]
   end
 end
